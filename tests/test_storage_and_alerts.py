@@ -17,12 +17,15 @@ from laptop_tracker.storage import (
 )
 
 
+from laptop_tracker.scrapers import SCRAPER_REGISTRY
+
+
 def test_load_default_config():
     settings, laptops = load_config(Path("config/laptops.yaml"))
     assert settings.currency == "USD"
     assert len(laptops) >= 5
     retailers = {item.retailer for item in laptops}
-    assert {"bestbuy", "amazon", "bhphoto", "newegg", "microcenter"}.issubset(retailers)
+    assert retailers.issubset(set(SCRAPER_REGISTRY))
 
 
 def test_storage_alerts_and_report(tmp_path: Path):

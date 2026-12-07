@@ -144,7 +144,7 @@ def evaluate_alerts(
     alerts: list[PriceAlert] = []
 
     for rec in records:
-        if rec.price is None:
+        if rec.price is None or rec.in_stock is False:
             continue
         laptop = laptop_map.get(rec.id)
         if laptop is None:
