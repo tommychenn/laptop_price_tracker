@@ -1,0 +1,70 @@
+# US Laptop Price Tracker Watchlist
+# ---------------------------------
+# Supported retailers:
+#   - bestbuy       (optional env: BESTBUY_API_KEY for official Products API)
+#   - amazon
+#   - bhphoto
+#   - newegg
+#   - microcenter
+#
+# Alerts trigger when:
+#   1. Current price <= target_price, OR
+#   2. Price drops by >= min_drop_percent compared to the previous recorded price.
+
+settings:
+  currency: "USD"
+  request_timeout_seconds: 20
+  delay_between_requests_seconds: 1.5
+  min_drop_percent: 5.0
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+
+laptops:
+  - id: "macbook-air-m3-15-bestbuy"
+    name: "Apple MacBook Air 15\" M3 (16GB / 512GB)"
+    retailer: "bestbuy"
+    url: "https://www.bestbuy.com/site/apple-macbook-air-15-inch-laptop-m3-chip-built-for-apple-intelligence-16gb-memory-512gb-ssd/6602767.p?skuId=6602767"
+    sku: "6602767"
+    target_price: 1299.00
+    specs: "M3 / 16GB RAM / 512GB SSD / 15.3\""
+    enabled: true
+
+  - id: "asus-zephyrus-g14-bestbuy"
+    name: "ASUS ROG Zephyrus G14 OLED (RTX 4060 / 16GB / 1TB)"
+    retailer: "bestbuy"
+    url: "https://www.bestbuy.com/site/asus-rog-zephyrus-g14-14-oled-3k-120hz-gaming-laptop-amd-ryzen-9-8945hs-16gb-lpddr5x-nvidia-geforce-rtx-4060-1tb-ssd-platinum-white/6570270.p?skuId=6570270"
+    sku: "6570270"
+    target_price: 1199.00
+    specs: "Ryzen 9 8945HS / RTX 4060 / 16GB / 1TB / OLED"
+    enabled: true
+
+  - id: "macbook-pro-14-m4-amazon"
+    name: "Apple MacBook Pro 14\" M4 (16GB / 512GB)"
+    retailer: "amazon"
+    url: "https://www.amazon.com/dp/B0DLHBYRPS"
+    target_price: 1399.00
+    specs: "M4 / 16GB RAM / 512GB SSD / 14.2\" Liquid Retina XDR"
+    enabled: true
+
+  - id: "lenovo-legion-slim-5-bhphoto"
+    name: "Lenovo Legion Slim 5 16\" (RTX 4070 / 32GB / 1TB)"
+    retailer: "bhphoto"
+    url: "https://www.bhphotovideo.com/c/product/1811269-REG/lenovo_83dh0042us_16_legion_5_gaming.html"
+    target_price: 1349.00
+    specs: "Ryzen 7 8845HS / RTX 4070 / 32GB / 1TB"
+    enabled: true
+
+  - id: "acer-predator-helios-neo-newegg"
+    name: "Acer Predator Helios Neo 16 (i7 / RTX 4060 / 16GB / 1TB)"
+    retailer: "newegg"
+    url: "https://www.newegg.com/obsidian-black-acer-predator-helios-neo-16-phn16-72-70ld-gaming/p/N82E16834360354"
+    target_price: 1099.00
+    specs: "Core i7-14700HX / RTX 4060 / 16GB / 1TB"
+    enabled: true
+
+  - id: "hp-victus-15-microcenter"
+    name: "HP Victus 15.6\" Gaming Laptop (RTX 4050 / 16GB / 512GB)"
+    retailer: "microcenter"
+    url: "https://www.microcenter.com/product/678661/hp-victus-15-fb2000nr-156-gaming-laptop-computer-mica-silver"
+    target_price: 699.00
+    specs: "Ryzen 7 / RTX 4050 / 16GB / 512GB"
+    enabled: true
