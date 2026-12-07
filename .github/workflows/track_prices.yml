@@ -2,8 +2,8 @@ name: Track US Laptop Prices
 
 on:
   schedule:
-    # Run every 6 hours (UTC)
-    - cron: "0 */6 * * *"
+    # Run once daily at 14:00 UTC (22:00 Taipei / 06:00 PST)
+    - cron: "0 14 * * *"
   workflow_dispatch:
 
 permissions:

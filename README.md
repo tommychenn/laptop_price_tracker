@@ -17,7 +17,7 @@
 - **自動紀錄與視覺化報表**：
   - 歷史價格保存於 `data/price_history.csv` 與 `data/latest_prices.json`
   - 自動產出 `docs/index.html` 靜態儀表板（含電商篩選與 Chart.js 歷史走勢圖）
-- **免伺服器全自動運行**：內建 `.github/workflows/track_prices.yml`，每 6 小時自動執行一次並回寫最新價格。
+- **免伺服器全自動運行**：內建 `.github/workflows/track_prices.yml`，每天自動執行一次（14:00 UTC／台灣時間 22:00）並回寫最新價格與儀表板。
 
 ## 專案結構
 

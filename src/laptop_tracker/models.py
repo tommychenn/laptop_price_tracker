@@ -27,6 +27,8 @@ class TrackedLaptop:
     url: str
     target_price: float
     specs: str = ""
+    category: str = ""
+    cp_note: str = ""
     sku: str | None = None
     enabled: bool = True
 

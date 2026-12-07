@@ -1,5 +1,5 @@
-# US Laptop Price Tracker Watchlist
-# ---------------------------------
+# US Laptop Price Tracker Watchlist (高 CP 值精選清單)
+# ---------------------------------------------------
 # Supported retailers:
 #   - bestbuy       (optional env: BESTBUY_API_KEY for official Products API)
 #   - amazon
@@ -9,7 +9,8 @@
 #
 # Alerts trigger when:
 #   1. Current price <= target_price, OR
-#   2. Price drops by >= min_drop_percent compared to the previous recorded price.
+#   2. Price drops by >= min_drop_percent compared to the previous recorded price, OR
+#   3. Price hits a new all-time low.
 
 settings:
   currency: "USD"
@@ -19,52 +20,118 @@ settings:
   user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 
 laptops:
-  - id: "macbook-air-m3-15-bestbuy"
-    name: "Apple MacBook Air 15\" M3 (16GB / 512GB)"
+  # --- 輕薄文書 / 創作者高 CP ---
+  - id: "macbook-air-15-m4-bestbuy"
+    name: "Apple MacBook Air 15\" M4 (16GB / 512GB)"
     retailer: "bestbuy"
-    url: "https://www.bestbuy.com/site/apple-macbook-air-15-inch-laptop-m3-chip-built-for-apple-intelligence-16gb-memory-512gb-ssd/6602767.p?skuId=6602767"
-    sku: "6602767"
-    target_price: 1299.00
-    specs: "M3 / 16GB RAM / 512GB SSD / 15.3\""
+    category: "輕薄文書"
+    url: "https://www.bestbuy.com/site/apple-macbook-air-15-inch-laptop-apple-m4-chip-built-for-apple-intelligence-16gb-memory-512gb-ssd-sky-blue/6551405.p?skuId=6551405"
+    sku: "6551405"
+    target_price: 1099.00
+    specs: "Apple M4 / 16GB RAM / 512GB SSD / 15.3\" Liquid Retina"
+    cp_note: "長續航＋無風扇靜音，Best Buy 經常特價折 $200+"
     enabled: true
 
-  - id: "asus-zephyrus-g14-bestbuy"
-    name: "ASUS ROG Zephyrus G14 OLED (RTX 4060 / 16GB / 1TB)"
+  - id: "acer-swift-16-ai-oled-bestbuy"
+    name: "Acer Swift 16 AI 16\" 3K OLED (Core Ultra 7 / 16GB / 1TB)"
     retailer: "bestbuy"
-    url: "https://www.bestbuy.com/site/asus-rog-zephyrus-g14-14-oled-3k-120hz-gaming-laptop-amd-ryzen-9-8945hs-16gb-lpddr5x-nvidia-geforce-rtx-4060-1tb-ssd-platinum-white/6570270.p?skuId=6570270"
-    sku: "6570270"
-    target_price: 1199.00
-    specs: "Ryzen 9 8945HS / RTX 4060 / 16GB / 1TB / OLED"
+    category: "輕薄文書"
+    url: "https://www.bestbuy.com/site/acer-swift-16-ai-16-3k-oled-touch-laptop-copilot-pc-intel-core-ultra-7-series-2-16gb-memory-1tb-ssd-ice-black/6598823.p?skuId=6598823"
+    sku: "6598823"
+    target_price: 999.00
+    specs: "Intel Core Ultra 7 Series 2 / 16GB / 1TB SSD / 16\" 3K OLED 觸控"
+    cp_note: "千元內少見 3K OLED 大螢幕＋1TB SSD，特價 CP 極高"
     enabled: true
 
   - id: "macbook-pro-14-m4-amazon"
     name: "Apple MacBook Pro 14\" M4 (16GB / 512GB)"
     retailer: "amazon"
+    category: "輕薄創作"
     url: "https://www.amazon.com/dp/B0DLHBYRPS"
     target_price: 1399.00
-    specs: "M4 / 16GB RAM / 512GB SSD / 14.2\" Liquid Retina XDR"
+    specs: "Apple M4 / 16GB RAM / 512GB SSD / 14.2\" 120Hz Mini-LED"
+    cp_note: "120Hz XDR 螢幕＋完整連接埠，Amazon 促銷常下殺 $1,399"
     enabled: true
 
-  - id: "lenovo-legion-slim-5-bhphoto"
-    name: "Lenovo Legion Slim 5 16\" (RTX 4070 / 32GB / 1TB)"
-    retailer: "bhphoto"
-    url: "https://www.bhphotovideo.com/c/product/1811269-REG/lenovo_83dh0042us_16_legion_5_gaming.html"
-    target_price: 1349.00
-    specs: "Ryzen 7 8845HS / RTX 4070 / 32GB / 1TB"
-    enabled: true
-
-  - id: "acer-predator-helios-neo-newegg"
-    name: "Acer Predator Helios Neo 16 (i7 / RTX 4060 / 16GB / 1TB)"
-    retailer: "newegg"
-    url: "https://www.newegg.com/obsidian-black-acer-predator-helios-neo-16-phn16-72-70ld-gaming/p/N82E16834360354"
-    target_price: 1099.00
-    specs: "Core i7-14700HX / RTX 4060 / 16GB / 1TB"
-    enabled: true
-
+  # --- 入門 / 中階電競高 CP ---
   - id: "hp-victus-15-microcenter"
-    name: "HP Victus 15.6\" Gaming Laptop (RTX 4050 / 16GB / 512GB)"
+    name: "HP Victus 15.6\" Gaming Laptop (Micro Center)"
     retailer: "microcenter"
-    url: "https://www.microcenter.com/product/678661/hp-victus-15-fb2000nr-156-gaming-laptop-computer-mica-silver"
+    category: "平價電競"
+    url: "https://www.microcenter.com/product/696090/hp-victus-15-fb3002nr-156-gaming-laptop-computer-mica-silver"
     target_price: 699.00
-    specs: "Ryzen 7 / RTX 4050 / 16GB / 512GB"
+    specs: "AMD Ryzen / 獨立顯卡 / 15.6\" 144Hz FHD"
+    cp_note: "入門電競 CP 王，Micro Center 經常有 $700 以下甜品價"
+    enabled: true
+
+  - id: "lenovo-loq-15-rtx5060-microcenter"
+    name: "Lenovo LOQ 15 (i7-13650HX / RTX 5060 / 16GB / 1TB)"
+    retailer: "microcenter"
+    category: "平價電競"
+    url: "https://www.microcenter.com/product/708722/lenovo-loq-15irx10-156-gaming-laptop-computer-luna-grey"
+    target_price: 949.00
+    specs: "Intel i7-13650HX / RTX 5060 8GB GDDR7 / 16GB DDR5 / 1TB SSD"
+    cp_note: "千元內 RTX 5060 + 1TB SSD，散熱與做工同級最穩"
+    enabled: true
+
+  - id: "acer-predator-helios-neo-16-newegg"
+    name: "Acer Predator Helios Neo 16 (i7-14700HX / RTX 4060 / 16GB / 1TB)"
+    retailer: "newegg"
+    category: "中階電競"
+    url: "https://www.newegg.com/obsidian-black-acer-predator-helios-neo-16-phn16-72-70ld-gaming/p/N82E16834360354"
+    target_price: 1049.00
+    specs: "Core i7-14700HX / RTX 4060 / 16GB DDR5 / 1TB SSD / 16\" 165Hz"
+    cp_note: "Newegg 常有大幅折扣，CPU 多核效能強勁"
+    enabled: true
+
+  - id: "lenovo-legion-5i-16-rtx4060-bhphoto"
+    name: "Lenovo Legion 5i 16\" (RTX 4060 / WQXGA)"
+    retailer: "bhphoto"
+    category: "中階電競"
+    url: "https://www.bhphotovideo.com/c/product/1811269-REG/lenovo_83dg00agus_16_legion_5_laptop.html"
+    target_price: 1099.00
+    specs: "Intel Core / RTX 4060 8GB / 16\" WQXGA / Wi-Fi 6E"
+    cp_note: "B&H 熱門常駐特價機，Legion 散熱與螢幕素質口碑佳"
+    enabled: true
+
+  - id: "lenovo-legion-5i-15-rtx5060-bhphoto"
+    name: "Lenovo Legion 5i 15.3\" WQXGA (RTX 5060 / Wi-Fi 7)"
+    retailer: "bhphoto"
+    category: "中階電競"
+    url: "https://www.bhphotovideo.com/c/product/1976537-REG/lenovo_83vk0004us_15_3_wqxga_legion_5.html"
+    target_price: 1199.00
+    specs: "RTX 5060 8GB GDDR7 / 15.3\" WQXGA / Wi-Fi 7"
+    cp_note: "新一代 RTX 5060 Legion，效能與便攜平衡度高"
+    enabled: true
+
+  - id: "asus-zephyrus-g14-oled-bestbuy"
+    name: "ASUS ROG Zephyrus G14 OLED (Ryzen 9 / RTX 4060 / 16GB / 1TB)"
+    retailer: "bestbuy"
+    category: "輕薄電競"
+    url: "https://www.bestbuy.com/site/asus-rog-zephyrus-g14-14-oled-3k-120hz-gaming-laptop-amd-ryzen-9-8945hs-16gb-lpddr5x-nvidia-geforce-rtx-4060-1tb-ssd-platinum-white/6570270.p?skuId=6570270"
+    sku: "6570270"
+    target_price: 1199.00
+    specs: "Ryzen 9 8945HS / RTX 4060 / 16GB / 1TB / 14\" 3K OLED 120Hz"
+    cp_note: "1.5kg 全金屬輕薄電競標竿，Best Buy 促銷降到 $1,199 超划算"
+    enabled: true
+
+  # --- 高階效能 CP 甜品 ---
+  - id: "hp-hyperx-omen-15-rtx5070-microcenter"
+    name: "HP HyperX OMEN 15 (Ryzen 9 8940HX / RTX 5070 / 32GB / 1TB)"
+    retailer: "microcenter"
+    category: "高階效能"
+    url: "https://www.microcenter.com/product/708511/hp-hyperx-omen-15-15-gb0209nr-153-gaming-laptop-computer-shadow-black"
+    target_price: 1449.00
+    specs: "Ryzen 9 8940HX 16核心 / RTX 5070 / 32GB DDR5 / 1TB / 2.5K 180Hz"
+    cp_note: "一次給到 32GB RAM + 16核 R9 + RTX 5070 + Wi-Fi 7，規格滿配"
+    enabled: true
+
+  - id: "asus-rog-strix-g16-rtx5070-microcenter"
+    name: "ASUS ROG Strix G16 (Ryzen 9 8940HX / RTX 5070 / 32GB / 1TB)"
+    retailer: "microcenter"
+    category: "高階效能"
+    url: "https://www.microcenter.com/product/693835/asus-rog-strix-g16-g614pp-ms96-16-gaming-laptop-computer-eclipse-gray"
+    target_price: 1499.00
+    specs: "Ryzen 9 8940HX / RTX 5070 140W / 32GB DDR5 / 1TB SSD / 16\" IPS"
+    cp_note: "滿血 140W RTX 5070 + 32GB DDR5，重度遊戲與剪輯高 CP 首選"
     enabled: true

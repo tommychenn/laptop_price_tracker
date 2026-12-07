@@ -194,11 +194,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         } else if (item.hit_target) {
           status = `<span class="badge badge-deal">Target Hit</span>`;
         }
+        const catBadge = item.category ? `<span class="badge badge-warn" style="margin-right:6px;">${item.category}</span>` : "";
+        const cpHtml = item.cp_note ? `<div class="specs" style="color: #34d399;">★ ${item.cp_note}</div>` : "";
         return `
           <tr>
             <td>
-              <a href="${item.url}" target="_blank" rel="noopener noreferrer">${item.name}</a>
+              ${catBadge}<a href="${item.url}" target="_blank" rel="noopener noreferrer">${item.name}</a>
               <div class="specs">${item.specs || ""}</div>
+              ${cpHtml}
             </td>
             <td><span class="badge badge-retailer">${item.retailer}</span></td>
             <td><div class="price">${fmt(item.current_price)}</div>${deltaHtml}</td>

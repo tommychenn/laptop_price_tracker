@@ -51,6 +51,8 @@ def load_config(config_path: Path) -> tuple[TrackerSettings, list[TrackedLaptop]
                 url=str(entry["url"]),
                 target_price=float(entry["target_price"]),
                 specs=str(entry.get("specs", "")),
+                category=str(entry.get("category", "")),
+                cp_note=str(entry.get("cp_note", "")),
                 sku=str(entry["sku"]) if entry.get("sku") is not None else None,
                 enabled=bool(entry.get("enabled", True)),
             )
@@ -218,6 +220,8 @@ def save_latest_snapshot(
                 "id": laptop.id,
                 "name": laptop.name,
                 "retailer": laptop.retailer,
+                "category": laptop.category,
+                "cp_note": laptop.cp_note,
                 "url": laptop.url,
                 "specs": laptop.specs,
                 "target_price": laptop.target_price,
